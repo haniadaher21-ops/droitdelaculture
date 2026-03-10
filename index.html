@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Droit de la culture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Droit de la culture</h1>
+          <p class="hero-text">
+            Site de révision avec flashcards, QCM, suivi de progression et filtres par thème.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Notions</span>
+              <strong id="total-notions">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Maîtrisées</span>
+              <strong id="mastered-notions">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Série</span>
+              <strong id="streak-count">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Score</span>
+              <strong id="score-count">0</strong>
+            </article>
+          </div>
+          <div class="badge-row">
+            <span class="badge" id="badge-status">Badge: Echauffement</span>
+            <span class="badge">Mode examen samedi</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="control-bar">
+          <div class="tab-row">
+            <button class="tab-button active" data-view="flashcards">Flashcards</button>
+            <button class="tab-button" data-view="quiz">QCM</button>
+          </div>
+          <label class="theme-picker">
+            <span>Thème</span>
+            <select id="theme-filter"></select>
+          </label>
+        </section>
+
+        <section class="panel active" id="flashcards-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Mode cartes</p>
+              <h2>Parcours de révision</h2>
+            </div>
+            <div class="chip-row">
+              <span class="chip" id="flashcard-theme">Theme</span>
+              <span class="chip" id="flashcard-progress">1 / 1</span>
+            </div>
+          </div>
+
+          <article class="flashcard" id="flashcard">
+            <div class="flashcard-face flashcard-front">
+              <p class="card-kicker">Question</p>
+              <h3 id="flashcard-question"></h3>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <p class="card-kicker">Réponse</p>
+              <p id="flashcard-answer"></p>
+            </div>
+          </article>
+
+          <div class="action-row">
+            <button class="secondary" id="flip-card">Retourner</button>
+            <button class="secondary" id="shuffle-cards">Mélanger</button>
+            <button class="danger" id="mark-review">À revoir</button>
+            <button class="primary" id="mark-known">Je sais</button>
+            <button class="secondary" id="next-card">Suivante</button>
+          </div>
+        </section>
+
+        <section class="panel" id="quiz-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Mode QCM</p>
+              <h2>Défi de connaissances</h2>
+            </div>
+            <div class="chip-row">
+              <span class="chip" id="quiz-theme">Theme</span>
+              <span class="chip" id="quiz-progress">1 / 1</span>
+            </div>
+          </div>
+
+          <article class="quiz-card">
+            <p class="card-kicker">Question</p>
+            <h3 id="quiz-question"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+          </article>
+
+          <div class="action-row">
+            <button class="secondary" id="shuffle-quiz">Mélanger</button>
+            <button class="primary" id="next-quiz">Question suivante</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
